@@ -1,4 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Personalised online tutoring for KS2, KS3, GCSE and A-Level students across the UK."><title>Online Tutoring for KS2, KS3, GCSE &amp; A-Level | eEdutran Online Tutoring</title><link rel="stylesheet" href="premium.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"></head><body><header class="site-header"><a class="brand" href="index.html"><img src="eedutran-logo.png" alt="eEdutran Online Tutoring"></a><nav class="site-nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="how-we-teach.html">How we teach</a><a href="admissions.html">Admissions</a><a href="contact.html">Contact</a></nav><a class="button button-small" href="contact.html#callback-form">Free introductory lesson <span>↗</span></a></header><main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Personalised online tutoring for KS2, KS3, GCSE and A-Level students across the UK."><title>Online Tutoring for KS2, KS3, GCSE &amp; A-Level | eEdutran Online Tutoring</title><link rel="stylesheet" href="premium.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"></head><body><header class="site-header"><a class="brand" href="index.html"><img src="eedutran-logo.png" alt="eEdutran Online Tutoring"></a><nav class="site-nav"><a href="about.html">About</a><div class="dropdown">
+                <button class="dropbtn" type="button" onclick="toggleDropdown(event)">
+                    Levels & Subjects
+                </button>
+
+                <div class="dropdown-content" id="subjectsDropdown">
+
+                    <button class="level-btn" type="button"
+                        onclick="toggleLevel(event, 'ks2-list')">
+                        KS2 Level ▼
+                    </button>
+
+                    <div class="subjects-list" id="ks2-list">
+                        <a href="contact.html#callback-form">Science</a>
+                        <a href="contact.html#callback-form">Math</a>
+                        <a href="contact.html#callback-form">English</a>
+                        <a href="contact.html#callback-form">Coding</a>
+                    </div>
+
+                    <button class="level-btn" type="button"
+                        onclick="toggleLevel(event, 'ks3-list')">
+                        KS3 Level ▼
+                    </button>
+
+                    <div class="subjects-list" id="ks3-list">
+                        <a href="contact.html#callback-form">English</a>
+                        <a href="contact.html#callback-form">Math</a>
+                        <a href="contact.html#callback-form">Physics</a>
+                        <a href="contact.html#callback-form">Chemistry</a>
+                        <a href="contact.html#callback-form">Biology</a>
+                        <a href="contact.html#callback-form">Geography</a>
+                        <a href="contact.html#callback-form">History</a>
+                        <a href="contact.html#callback-form">Coding</a>
+                    </div>
+
+                    <button class="level-btn" type="button"
+                        onclick="toggleLevel(event, 'gcse-list')">
+                        GCSE Level ▼
+                    </button>
+
+                    <div class="subjects-list" id="gcse-list">
+                        <a href="contact.html#callback-form">English</a>
+                        <a href="contact.html#callback-form">Math</a>
+                        <a href="contact.html#callback-form">Further Math</a>
+                        <a href="contact.html#callback-form">Physics</a>
+                        <a href="contact.html#callback-form">Chemistry</a>
+                        <a href="contact.html#callback-form">Biology</a>
+                        <a href="contact.html#callback-form">ICT / Computer Science</a>
+                    </div>
+
+                    <button class="level-btn" type="button"
+                        onclick="toggleLevel(event, 'alevel-list')">
+                        A Level ▼
+                    </button>
+
+                    <div class="subjects-list" id="alevel-list">
+                        <a href="contact.html#callback-form">English</a>
+                        <a href="contact.html#callback-form">Math</a>
+                        <a href="contact.html#callback-form">Further Math</a>
+                        <a href="contact.html#callback-form">Statistics</a>
+                        <a href="contact.html#callback-form">Mechanics</a>
+                        <a href="contact.html#callback-form">Physics</a>
+                        <a href="contact.html#callback-form">Chemistry</a>
+                        <a href="contact.html#callback-form">Biology</a>
+                        <a href="contact.html#callback-form">Computer Science</a>
+                    </div>
+
+                </div><a href="how-we-teach.html">How we teach</a><a href="admissions.html">Admissions</a><a href="contact.html">Contact</a></nav><a class="button button-small" href="contact.html#callback-form">Free introductory lesson <span>↗</span></a></header><main>
 <section class="home-hero"><div class="hero-copy"><span class="eyebrow">Online learning, made personal</span><h1>Understand more.<br><em>Achieve with confidence.</em></h1><p class="hero-lead">Thoughtful, one-to-one and small-group tutoring that helps learners build strong foundations, make sense of challenging ideas and move forward with confidence.</p><div class="hero-actions"><a class="button" href="contact.html#callback-form">Book a free introductory lesson <span>↗</span></a><a class="text-link" href="#learning-paths">Explore learning paths <span>↓</span></a></div><div class="hero-note"><span class="note-dot"></span> Supporting learners from Year 5 to A-Level</div></div><div class="hero-art"><div class="art-topline"><span>THE EEDUTRAN APPROACH</span><span>01 / LEARN</span></div><div class="art-sheet"><div class="sheet-label">A better way to learn</div><div class="sheet-title">Curiosity<br>into clarity.</div><div class="sheet-rule"></div><div class="mini-subjects"><span>MATHEMATICS</span><span>SCIENCE</span><span>ENGLISH</span></div><div class="diagram"><div class="diagram-circle">?</div><div class="diagram-line"></div><div class="diagram-circle filled">!</div><div class="diagram-line"></div><div class="diagram-circle">✓</div></div><div class="sheet-foot"><span>ASK · EXPLORE · UNDERSTAND</span><span>eE / 2026</span></div></div><div class="floating-note note-a">One-to-one attention</div><div class="floating-note note-b">Learn at your pace</div></div></section>
 <section class="proof-strip"><div><strong>Personal</strong><span>Teaching shaped around the learner</span></div><div><strong>Interactive</strong><span>Explain, practise and apply</span></div><div><strong>Flexible</strong><span>Online lessons that fit around life</span></div></section>
 <section class="section-wrap" id="learning-paths"><div class="section-heading"><div><span class="eyebrow">Choose your stage</span><h2>A clear path for every<br><em>stage of learning.</em></h2></div><p>Explore the support available at each level, from strengthening the essentials to developing advanced subject understanding.</p></div><div class="level-grid"><a class="level-card sage" href="ks2.html"><span class="level-years">Years 5–6</span><h3>KS2</h3><p>A supportive start that strengthens the essentials and builds curiosity.</p><span class="card-arrow">Explore KS2 ↗</span></a><a class="level-card blue" href="ks3.html"><span class="level-years">Years 7–9</span><h3>KS3</h3><p>A confident bridge into secondary learning, with strong subject foundations.</p><span class="card-arrow">Explore KS3 ↗</span></a><a class="level-card gold" href="gcse.html"><span class="level-years">Years 10–11</span><h3>GCSE</h3><p>Structured subject support that develops understanding and exam readiness.</p><span class="card-arrow">Explore GCSE ↗</span></a><a class="level-card plum" href="alevel.html"><span class="level-years">Years 12–13</span><h3>A-Level</h3><p>Focused support for deeper subject knowledge and advanced academic thinking.</p><span class="card-arrow">Explore A-Level ↗</span></a></div></section>
