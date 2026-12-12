@@ -35,3 +35,12 @@
 .level-card:nth-child(4):before{background-image:url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=650&q=85')}
 @media(max-width:900px){.level-hero-photo{position:relative;right:auto;top:auto;transform:none;width:min(100%,520px);height:210px;margin-top:28px}.inner-hero{padding-right:clamp(24px,10vw,145px)}}
 @media(max-width:680px){.hero-photo{min-height:320px;padding:10px 0}.hero-photo>img{height:300px}.photo-badge{left:0;bottom:25px;padding:12px 15px}.hero-photo .note-a,.hero-photo .note-b{display:none}.subject-photo{min-height:250px}.level-card:before{height:75px}}
+
+
+/* Subject tiles use a distinct visual cue on the homepage */
+.subject-card{overflow:hidden}
+.subject-card:before{content:"";display:block;height:76px;margin:-22px -22px 17px;background-size:cover;background-position:center}
+.subject-card:nth-child(1):before{background-image:url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80')}
+.subject-card:nth-child(2):before{background-image:url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80')}
+.subject-card:nth-child(3):before{background-image:url('https://images.unsplash.com/photo-1455390582262-044c42f95e6d?auto=format&fit=crop&w=600&q=80')}
+.subject-card:nth-child(4):before{background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80')}
