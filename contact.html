@@ -1110,6 +1110,57 @@
 
         }
 
+    
+        /* High-contrast form choices: visual styling only; form fields and handlers unchanged */
+        .contact-form-container .custom-option {
+            color: #ffffff !important;
+            background: #354454 !important;
+            border: 1px solid #9aafc2 !important;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+        .contact-form-container .custom-option:hover,
+        .contact-form-container .custom-option:focus-within {
+            background: #42586c !important;
+            border-color: #7ce7e9 !important;
+        }
+        .contact-form-container .custom-option:has(input:checked) {
+            background: #174b43 !important;
+            border: 2px solid #7ce7e9 !important;
+            color: #ffffff !important;
+        }
+        .contact-form-container .custom-option input[type="radio"],
+        .contact-form-container .custom-option input[type="checkbox"] {
+            accent-color: #00d6c9;
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            opacity: 1;
+            cursor: pointer;
+            outline: 2px solid rgba(255,255,255,.8);
+            outline-offset: 1px;
+        }
+        .contact-form-container .form-control,
+        .contact-form-container select,
+        .contact-form-container .phone-code-select {
+            color: #ffffff !important;
+            background-color: #152536 !important;
+            border: 2px solid #83a9c5 !important;
+            color-scheme: dark;
+        }
+        .contact-form-container select option {
+            color: #ffffff !important;
+            background: #152536 !important;
+        }
+        .contact-form-container .form-control:focus,
+        .contact-form-container select:focus {
+            border-color: #65e4e6 !important;
+            box-shadow: 0 0 0 3px rgba(101,228,230,.22) !important;
+        }
+        .contact-form-container .form-label {
+            color: #ffffff !important;
+        }
+
     </style>
 </head>
 
