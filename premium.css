@@ -83,3 +83,46 @@ body[data-theme="mechanics"]{--paper:#f5f4ef;--ink:#4e5140;--muted:#777a67;--lin
 body[data-theme="computer-science"]{--paper:#f2f4fa;--ink:#354567;--muted:#687894;--line:#dfe4ef;--accent:#4b6390}
 body[data-theme="admissions"]{--paper:#fff9e9;--ink:#6b531f;--muted:#8b784c;--line:#efe4c7;--accent:#92702c}
 body[data-theme="how-we-teach"]{--paper:#eff8f7;--ink:#245852;--muted:#64827d;--line:#d8e9e6;--accent:#28756c}
+
+/* Stronger, unmistakably different colour identities for key destinations */
+body[data-theme="home"] .home-hero{background:linear-gradient(120deg,#fff9e9 0%,#f8f0d9 52%,#e5f1e8 100%)}
+body[data-theme="home"] .proof-strip{background:linear-gradient(100deg,#123f39,#17675a)}
+body[data-theme="home"] .closing-cta{background:linear-gradient(110deg,#123f39,#1c6558)}
+body[data-theme="about"]{--paper:#f9eff5;--ink:#4c2441;--muted:#76566d;--line:#ead5e2;--accent:#963c75}
+body[data-theme="about"] .about-hero{background:linear-gradient(120deg,#f7e5ef 0%,#f1d9e9 48%,#e6e4f7 100%)}
+body[data-theme="about"] .about-intro{background:#f0e4f2;padding:80px clamp(24px,9vw,130px)}
+body[data-theme="about"] .about-hero-note{background:#54264d;color:#fff}
+body[data-theme="physics"]{--paper:#eaf3ff;--ink:#102f63;--muted:#405f88;--line:#c9dcf4;--accent:#0756b5}
+body[data-theme="physics"] .subject-hero{background:linear-gradient(125deg,#d6e8ff 0%,#b8d6fa 48%,#e8f3ff 100%)}
+body[data-theme="physics"] .subject-photo{background:#174c91;border:8px solid #c4ddff}
+body[data-theme="physics"] .focus-card{background:#dceaff;border-color:#a9c8f0}
+body[data-theme="physics"] .availability-band{background:#174c91;color:white}
+body[data-theme="chemistry"]{--paper:#eaf8ef;--ink:#104b35;--muted:#426d59;--line:#c7e8d3;--accent:#08784e}
+body[data-theme="chemistry"] .subject-hero{background:linear-gradient(125deg,#c9f0d8 0%,#a9e3c1 48%,#e8f8ed 100%)}
+body[data-theme="chemistry"] .subject-photo{background:#08784e;border:8px solid #bcebd0}
+body[data-theme="chemistry"] .focus-card{background:#d8f3e2;border-color:#a9ddbd}
+body[data-theme="chemistry"] .availability-band{background:#126044;color:white}
+body[data-theme="biology"]{--paper:#f0f8e8;--ink:#31501b;--muted:#61784b;--line:#d7e8c5;--accent:#548321}
+body[data-theme="biology"] .subject-hero{background:linear-gradient(125deg,#dcedc6 0%,#c7e3a7 48%,#f0f8e8 100%)}
+body[data-theme="biology"] .subject-photo{background:#557b2a;border:8px solid #d5e9bd}
+body[data-theme="biology"] .focus-card{background:#e2f0d2;border-color:#c2dda5}
+body[data-theme="biology"] .availability-band{background:#496d28;color:white}
+body[data-theme="math"]{--paper:#fff0e5;--ink:#71320e;--muted:#925d3d;--line:#f2d3bd;--accent:#c45417}
+body[data-theme="math"] .subject-hero{background:linear-gradient(125deg,#ffdbbf 0%,#ffc59e 48%,#fff0e5 100%)}
+body[data-theme="math"] .subject-photo{background:#b94a19;border:8px solid #ffd0b0}
+body[data-theme="math"] .focus-card{background:#ffe3d0;border-color:#f2c09e}
+body[data-theme="math"] .availability-band{background:#984015;color:white}
+body[data-theme="english"]{--paper:#f5edff;--ink:#45245f;--muted:#715786;--line:#dfd0f0;--accent:#7540a0}
+body[data-theme="english"] .subject-hero{background:linear-gradient(125deg,#e6d4fa 0%,#d8c1f1 48%,#f5edff 100%)}
+body[data-theme="english"] .subject-photo{background:#633b83;border:8px solid #e2cff7}
+body[data-theme="english"] .focus-card{background:#ebdef8;border-color:#d4bdec}
+body[data-theme="english"] .availability-band{background:#52306e;color:white}
+body[data-theme] .availability-band h2,body[data-theme] .availability-band p{color:inherit}
+body[data-theme] .availability-band a{background:#fff;color:var(--accent)}
+body[data-theme] .focus-card{border:1px solid var(--line);border-radius:12px;padding:24px}
+body[data-theme] .site-nav .dropbtn{color:var(--ink)}
+body[data-theme] .site-nav .dropdown-content{background:#fff;border-color:var(--line)}
+body[data-theme] .site-nav .level-btn{background:var(--paper);color:var(--ink);border-color:var(--line)}
+body[data-theme] .site-nav .subjects-list{background:#fff}
+body[data-theme] .site-nav .subjects-list a{color:#253a34}
+@media(max-width:900px){.site-header{flex-wrap:wrap}.site-nav{flex-wrap:wrap;gap:12px 18px}.site-nav .dropdown-content{max-width:min(90vw,300px)}}
