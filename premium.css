@@ -10,8 +10,11 @@
 
 
 /* Editorial photography layer */
-.hero-photo{min-height:470px;display:block;position:relative;padding:24px 10px 30px}
-.hero-photo>img{display:block;width:100%;height:430px;object-fit:cover;border-radius:2px;box-shadow:0 28px 65px rgba(28,48,46,.18)}
+.hero-photo{min-height:540px;display:grid;place-items:center;position:relative;padding:24px 10px 30px;isolation:isolate}
+.hero-photo:before{content:"";position:absolute;z-index:-1;width:min(112%,620px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from -8deg,rgba(246,196,74,.0) 0deg 5deg,rgba(246,196,74,.64) 5.4deg 6.5deg,rgba(255,224,130,.12) 7deg 11deg,rgba(246,196,74,0) 12deg 15deg);-webkit-mask:radial-gradient(circle,transparent 0 42%,#000 54% 68%,transparent 78%);mask:radial-gradient(circle,transparent 0 42%,#000 54% 68%,transparent 78%);filter:blur(1px);animation:eedutranSunrayTurn 90s linear infinite}
+.hero-photo:after{content:"";position:absolute;z-index:-1;width:min(90%,490px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,218,105,.42) 0 43%,rgba(255,218,105,.18) 58%,transparent 72%);filter:blur(15px)}
+.hero-photo>img{display:block;width:min(100%,500px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%;box-shadow:0 20px 55px rgba(28,48,46,.16);position:relative;z-index:1}
+@keyframes eedutranSunrayTurn{to{transform:rotate(360deg)}}
 .photo-badge{position:absolute;left:-22px;bottom:58px;background:#fffefa;padding:18px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;max-width:250px}
 .photo-badge strong{font:500 20px 'Playfair Display',serif;color:var(--green)}
 .photo-badge span{font-size:10px;color:var(--muted)}
@@ -44,3 +47,4 @@
 .subject-card:nth-child(2):before{background-image:url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80')}
 .subject-card:nth-child(3):before{background-image:url('https://images.unsplash.com/photo-1455390582262-044c42f95e6d?auto=format&fit=crop&w=600&q=80')}
 .subject-card:nth-child(4):before{background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80')}
+\n@media(max-width:760px){.hero-photo{min-height:390px}.hero-photo:before{width:min(115%,440px)}.hero-photo>img{width:min(92%,390px)}.photo-badge{left:0;bottom:20px}}\n
