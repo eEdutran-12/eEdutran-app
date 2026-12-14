@@ -211,3 +211,37 @@ body[data-theme="computer-science"] .availability-band{background:#1b315f;color:
   .level-grid,.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .journey-steps{grid-template-columns:1fr 1fr}
 }
+
+
+/* 2026-12-14: prevent duplicate/stacked hero artwork on Science, Math and Coding */
+body[data-theme="science"] .subject-photo,
+body[data-theme="math"] .subject-photo,
+body[data-theme="coding"] .subject-photo{
+  background-image:none!important;
+  background-color:transparent!important;
+}
+body[data-theme="science"] .subject-photo::before,
+body[data-theme="science"] .subject-photo::after,
+body[data-theme="math"] .subject-photo::before,
+body[data-theme="math"] .subject-photo::after,
+body[data-theme="coding"] .subject-photo::before,
+body[data-theme="coding"] .subject-photo::after{
+  content:none!important;
+  display:none!important;
+}
+body[data-theme="science"] .subject-photo > img,
+body[data-theme="math"] .subject-photo > img,
+body[data-theme="coding"] .subject-photo > img{
+  display:block!important;
+  position:static!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:420px;
+  aspect-ratio:1.35;
+  object-fit:cover!important;
+}
+body[data-theme="science"] .subject-photo > img ~ img,
+body[data-theme="math"] .subject-photo > img ~ img,
+body[data-theme="coding"] .subject-photo > img ~ img{
+  display:none!important;
+}
