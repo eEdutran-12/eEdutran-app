@@ -48,3 +48,5 @@
 .subject-card:nth-child(3):before{background-image:url('https://images.unsplash.com/photo-1455390582262-044c42f95e6d?auto=format&fit=crop&w=600&q=80')}
 .subject-card:nth-child(4):before{background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80')}
 \n@media(max-width:760px){.hero-photo{min-height:390px}.hero-photo:before{width:min(115%,440px)}.hero-photo>img{width:min(92%,390px)}.photo-badge{left:0;bottom:20px}}\n
+/* Keep the uploaded logo artwork unobstructed in the hero */
+.home-hero .hero-photo .photo-badge,.home-hero .hero-photo .floating-note{display:none!important}
