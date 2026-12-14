@@ -298,3 +298,72 @@ body[data-theme="coding"] .subject-hero .subject-photo > img ~ *{
 .subject-grid .subject-card .card-kicker{margin-top:17px!important}
 .subject-grid .subject-card .card-arrow{padding-bottom:20px!important}
 @media(max-width:760px){.subject-grid .subject-card-image{height:165px!important;min-height:165px;flex-basis:165px}}
+
+
+/* Accessibility/readability pass: enforce clear contrast in every dark banner and CTA.
+   These rules intentionally override theme ink colours inside dark backgrounds. */
+body[data-theme] .about-model h2,
+body[data-theme] .about-model h3,
+body[data-theme] .feature-band h2,
+body[data-theme] .feature-band h3,
+body[data-theme] .closing-cta h2,
+body[data-theme] .closing-cta h3 {
+  color:#fffefa !important;
+}
+body[data-theme] .about-model h2 em,
+body[data-theme] .feature-band h2 em,
+body[data-theme] .closing-cta h2 em {
+  color:#f0d5a8 !important;
+}
+body[data-theme] .about-model p,
+body[data-theme] .feature-band p,
+body[data-theme] .closing-cta p {
+  color:#edf4ef !important;
+  font-size:15px !important;
+  line-height:1.8 !important;
+}
+body[data-theme] .about-model-list span,
+body[data-theme] .feature-points span,
+body[data-theme] .closing-cta .eyebrow {
+  color:#f0d5a8 !important;
+  font-size:12px !important;
+}
+body[data-theme] .about-model-list h3,
+body[data-theme] .feature-points h3 {
+  font-size:clamp(20px,2vw,23px) !important;
+  line-height:1.3 !important;
+}
+body[data-theme] .about-model-list p,
+body[data-theme] .feature-points p {
+  color:#e5eee8 !important;
+  font-size:14px !important;
+  line-height:1.75 !important;
+}
+body[data-theme] .closing-cta h2 {
+  font-size:clamp(34px,4.5vw,56px) !important;
+  line-height:1.15 !important;
+}
+body[data-theme] .closing-cta p {
+  max-width:680px;
+  margin-left:auto;
+  margin-right:auto;
+}
+body[data-theme] .availability-band h2,
+body[data-theme] .availability-band p {
+  color:#fffefa !important;
+}
+body[data-theme] .availability-band .eyebrow {
+  color:#f0d5a8 !important;
+}
+body[data-theme] .proof-strip strong {
+  color:#fffefa;
+  font-size:clamp(20px,2vw,24px);
+}
+body[data-theme] .proof-strip span {
+  color:#e5eee8;
+  font-size:13px;
+}
+body[data-theme] .feature-band .eyebrow,
+body[data-theme] .about-model .eyebrow {
+  color:#f0d5a8 !important;
+}
