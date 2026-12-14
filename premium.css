@@ -51,3 +51,35 @@
 \n@media(max-width:760px){.hero-photo{min-height:390px}.hero-photo:before{top:calc(50% - 205px);width:min(115%,440px)}.hero-photo:after{top:calc(50% - 165px);width:min(90%,390px)}.hero-photo>img{width:min(92%,390px)}}\n
 /* Keep the uploaded logo artwork unobstructed in the hero */
 .home-hero .hero-photo .photo-badge,.home-hero .hero-photo .floating-note{display:none!important}
+
+/* eEdutran soft-page colour system */
+body[data-theme]{background:var(--paper);color:var(--ink)}
+body[data-theme] .site-header{background:color-mix(in srgb,var(--paper) 94%,white);border-color:var(--line)}
+body[data-theme] .site-footer{background:var(--paper);border-color:var(--line);color:var(--muted)}
+body[data-theme] h1,body[data-theme] h2,body[data-theme] h3{color:var(--ink)}
+body[data-theme] p{color:var(--muted)}
+body[data-theme] .section-kicker,body[data-theme] .eyebrow{color:var(--accent)}
+body[data-theme] .primary-button,body[data-theme] .header-cta-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+body[data-theme] .text-link{color:var(--accent)}
+body[data-theme] .feature-card,body[data-theme] .learning-card,body[data-theme] .subject-card,body[data-theme] .content-card{background:color-mix(in srgb,var(--paper) 74%,white);border-color:var(--line)}
+body[data-theme="home"]{--paper:#f7f6f0;--ink:#1c302e;--muted:#687673;--line:#dfe4dc;--accent:#174b43}
+body[data-theme="about"]{--paper:#f5f8f2;--ink:#244d3b;--muted:#617969;--line:#dce8dc;--accent:#285d43}
+body[data-theme="ks2"]{--paper:#fff8ed;--ink:#65452b;--muted:#80664e;--line:#f0e2cd;--accent:#95602d}
+body[data-theme="ks3"]{--paper:#f1f7fb;--ink:#244866;--muted:#5d7488;--line:#d9e7f1;--accent:#285d85}
+body[data-theme="gcse"]{--paper:#f3f5fc;--ink:#303d70;--muted:#687292;--line:#dfe3f2;--accent:#43539a}
+body[data-theme="alevel"]{--paper:#f7f2fa;--ink:#553d6c;--muted:#78668b;--line:#e8dff0;--accent:#694b83}
+body[data-theme="science"]{--paper:#f0f7f4;--ink:#205346;--muted:#5d7b70;--line:#d8e9e1;--accent:#26745b}
+body[data-theme="math"]{--paper:#fff5ef;--ink:#79432f;--muted:#946c59;--line:#f0dfd5;--accent:#a34e32}
+body[data-theme="english"]{--paper:#f8f3fa;--ink:#604574;--muted:#806d91;--line:#e8deed;--accent:#76518d}
+body[data-theme="coding"]{--paper:#f0f5fa;--ink:#294b69;--muted:#647d92;--line:#dce6ef;--accent:#326d9b}
+body[data-theme="physics"]{--paper:#eef6fc;--ink:#244b70;--muted:#5c7792;--line:#d7e6f2;--accent:#286a9d}
+body[data-theme="chemistry"]{--paper:#f1f8f1;--ink:#315a3b;--muted:#69816d;--line:#dceadd;--accent:#4c7b42}
+body[data-theme="biology"]{--paper:#f3f8ee;--ink:#405b32;--muted:#718265;--line:#e0e9d6;--accent:#638343}
+body[data-theme="geography"]{--paper:#f0f8f7;--ink:#285b59;--muted:#63817e;--line:#d8e9e6;--accent:#327c78}
+body[data-theme="history"]{--paper:#fbf5ec;--ink:#654a32;--muted:#89735d;--line:#eee2d1;--accent:#92643c}
+body[data-theme="further-mathematics"]{--paper:#f3f3fb;--ink:#3e4777;--muted:#70799b;--line:#e0e2f0;--accent:#515fa0}
+body[data-theme="statistics"]{--paper:#eff7f8;--ink:#28565d;--muted:#648087;--line:#d9e8ea;--accent:#327681}
+body[data-theme="mechanics"]{--paper:#f5f4ef;--ink:#4e5140;--muted:#777a67;--line:#e5e4d9;--accent:#73794b}
+body[data-theme="computer-science"]{--paper:#f2f4fa;--ink:#354567;--muted:#687894;--line:#dfe4ef;--accent:#4b6390}
+body[data-theme="admissions"]{--paper:#fff9e9;--ink:#6b531f;--muted:#8b784c;--line:#efe4c7;--accent:#92702c}
+body[data-theme="how-we-teach"]{--paper:#eff8f7;--ink:#245852;--muted:#64827d;--line:#d8e9e6;--accent:#28756c}
