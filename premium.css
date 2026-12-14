@@ -126,3 +126,14 @@ body[data-theme] .site-nav .level-btn{background:var(--paper);color:var(--ink);b
 body[data-theme] .site-nav .subjects-list{background:#fff}
 body[data-theme] .site-nav .subjects-list a{color:#253a34}
 @media(max-width:900px){.site-header{flex-wrap:wrap}.site-nav{flex-wrap:wrap;gap:12px 18px}.site-nav .dropdown-content{max-width:min(90vw,300px)}}
+
+/* Keep rich hero palettes readable, with strong ink contrast */
+body[data-theme="about"] h1 em,body[data-theme="about"] h2 em{color:#8b356d}
+body[data-theme="physics"] h1 em,body[data-theme="physics"] h2 em{color:#174f9a}
+body[data-theme="chemistry"] h1 em,body[data-theme="chemistry"] h2 em{color:#087047}
+body[data-theme="biology"] h1 em,body[data-theme="biology"] h2 em{color:#4b741e}
+body[data-theme="math"] h1 em,body[data-theme="math"] h2 em{color:#b64a12}
+body[data-theme="english"] h1 em,body[data-theme="english"] h2 em{color:#754096}
+body[data-theme="physics"] .subject-hero-copy h1,body[data-theme="chemistry"] .subject-hero-copy h1,body[data-theme="biology"] .subject-hero-copy h1,body[data-theme="math"] .subject-hero-copy h1,body[data-theme="english"] .subject-hero-copy h1{color:var(--ink)}
+body[data-theme="physics"] .subject-hero-copy p,body[data-theme="chemistry"] .subject-hero-copy p,body[data-theme="biology"] .subject-hero-copy p,body[data-theme="math"] .subject-hero-copy p,body[data-theme="english"] .subject-hero-copy p{color:var(--muted)}
+body[data-theme="physics"] .subject-hero .button,body[data-theme="chemistry"] .subject-hero .button,body[data-theme="biology"] .subject-hero .button,body[data-theme="math"] .subject-hero .button,body[data-theme="english"] .subject-hero .button{background:var(--accent);color:#fff}
