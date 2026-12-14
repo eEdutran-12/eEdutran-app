@@ -173,3 +173,41 @@ body[data-theme="computer-science"] .subject-hero{background:linear-gradient(125
 body[data-theme="computer-science"] .subject-photo{background:#172b55;border:8px solid #bdcdf2}
 body[data-theme="computer-science"] .focus-card{background:#e7edff;border-color:#c6d3f4}
 body[data-theme="computer-science"] .availability-band{background:#1b315f;color:#fff}
+
+
+/* Tablet and compact-laptop layout correction */
+@media (min-width:681px) and (max-width:1200px){
+  html{font-size:16px!important;-webkit-text-size-adjust:100%}
+  body{font-size:16px!important;line-height:1.65;min-width:0;width:100%;zoom:1}
+  .site-header{min-height:76px;padding:12px 24px;gap:16px;flex-wrap:wrap}
+  .brand img{height:48px;max-width:210px}
+  .site-nav{gap:14px;flex-wrap:wrap}
+  .site-nav a,.site-nav .dropbtn{font-size:14px}
+  .home-hero{min-height:560px;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px;padding:58px 36px}
+  .hero-copy h1{font-size:clamp(42px,5.2vw,64px)}
+  .hero-lead{font-size:16px}
+  .hero-art{min-height:360px}
+  .art-sheet{width:min(100%,370px);height:340px;padding:28px}
+  .sheet-title{font-size:38px}
+  .proof-strip{padding:24px 36px;gap:18px}
+  .section-wrap{padding:72px 36px}
+  .section-heading{gap:28px}
+  .level-grid,.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .level-card,.subject-card{min-height:210px;padding:22px}
+  .subject-grid .subject-card{padding:0}
+  .feature-band{padding:68px 40px;gap:42px}
+  .journey-section{padding:68px 40px}
+  .faq-section{max-width:900px;margin:68px auto;padding:0 36px}
+  .closing-cta{padding:68px 30px}
+  .site-footer{padding:34px 36px}
+}
+@media (min-width:681px) and (max-width:900px){
+  .site-header{justify-content:center}
+  .site-nav{width:100%;justify-content:center}
+  .home-hero,.subject-hero{grid-template-columns:1fr;padding:48px 30px}
+  .hero-art{min-height:340px}
+  .hero-art .art-sheet{width:min(100%,390px)}
+  .feature-band{grid-template-columns:1fr}
+  .level-grid,.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .journey-steps{grid-template-columns:1fr 1fr}
+}
