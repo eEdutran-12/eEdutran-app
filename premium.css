@@ -156,3 +156,9 @@ body[data-theme="physics"] .subject-hero .button,body[data-theme="chemistry"] .s
 .subject-grid .subject-card p{margin-bottom:14px}
 .subject-grid .subject-card .card-arrow{padding-bottom:20px}
 @media(max-width:760px){.subject-card-image{height:125px;flex-basis:125px}.subject-grid .subject-card{min-height:270px}}
+
+/* Original subject posters: centred, full image, never cropped */
+.subject-poster-section{padding:34px 24px 48px;background:var(--page-bg,#fff)}
+.subject-poster-wrap{width:min(100%,1080px);margin:0 auto;text-align:center}
+.subject-poster-image{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;margin:0 auto;border-radius:18px;box-shadow:0 18px 48px rgba(25,35,55,.12)}
+@media(max-width:640px){.subject-poster-section{padding:22px 14px 32px}.subject-poster-image{border-radius:12px}}
