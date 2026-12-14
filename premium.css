@@ -245,3 +245,44 @@ body[data-theme="math"] .subject-photo > img ~ img,
 body[data-theme="coding"] .subject-photo > img ~ img{
   display:none!important;
 }
+
+
+/* 2026-12-14 definitive single-image hero fix: remove every possible second visual layer */
+body[data-theme="science"] .subject-hero .subject-photo,
+body[data-theme="math"] .subject-hero .subject-photo,
+body[data-theme="coding"] .subject-hero .subject-photo{
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  isolation: isolate;
+}
+body[data-theme="science"] .subject-hero .subject-photo::before,
+body[data-theme="science"] .subject-hero .subject-photo::after,
+body[data-theme="math"] .subject-hero .subject-photo::before,
+body[data-theme="math"] .subject-hero .subject-photo::after,
+body[data-theme="coding"] .subject-hero .subject-photo::before,
+body[data-theme="coding"] .subject-hero .subject-photo::after{
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+body[data-theme="science"] .subject-hero .subject-photo > img,
+body[data-theme="math"] .subject-hero .subject-photo > img,
+body[data-theme="coding"] .subject-hero .subject-photo > img{
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 420px !important;
+  aspect-ratio: 1.35 !important;
+  object-fit: cover !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+body[data-theme="science"] .subject-hero .subject-photo > img ~ *,
+body[data-theme="math"] .subject-hero .subject-photo > img ~ *,
+body[data-theme="coding"] .subject-hero .subject-photo > img ~ *{
+  display: none !important;
+}
