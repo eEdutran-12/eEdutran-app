@@ -281,9 +281,11 @@ body[data-theme="coding"] .subject-hero .subject-photo > img{
   opacity: 1 !important;
   visibility: visible !important;
 }
-body[data-theme="science"] .subject-hero .subject-photo > img ~ *,
-body[data-theme="math"] .subject-hero .subject-photo > img ~ *,
-body[data-theme="coding"] .subject-hero .subject-photo > img ~ *{
+/* Keep the subject tagline below the hero image visible.
+   Only hide any accidental extra image, never the caption paragraph. */
+body[data-theme="science"] .subject-hero .subject-photo > img ~ img,
+body[data-theme="math"] .subject-hero .subject-photo > img ~ img,
+body[data-theme="coding"] .subject-hero .subject-photo > img ~ img{
   display: none !important;
 }
 
