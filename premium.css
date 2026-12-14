@@ -162,3 +162,14 @@ body[data-theme="physics"] .subject-hero .button,body[data-theme="chemistry"] .s
 .subject-poster-wrap{width:min(100%,1080px);margin:0 auto;text-align:center}
 .subject-poster-image{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;margin:0 auto;border-radius:18px;box-shadow:0 18px 48px rgba(25,35,55,.12)}
 @media(max-width:640px){.subject-poster-section{padding:22px 14px 32px}.subject-poster-image{border-radius:12px}}
+
+/* Distinct visual identities for ICT and Computer Science */
+body[data-theme="ict"]{--paper:#fff6e9;--ink:#70431f;--muted:#8b6c4c;--line:#f0dfc8;--accent:#d17a24}
+body[data-theme="ict"] .subject-hero{background:linear-gradient(125deg,#ffe7c4 0%,#f7d5a7 48%,#fff5e8 100%)}
+body[data-theme="ict"] .subject-photo{background:#b85c28;border:8px solid #f6d4a8}
+body[data-theme="ict"] .focus-card{background:#fff0dc;border-color:#f0d2a8}
+body[data-theme="ict"] .availability-band{background:#9b4e25;color:#fff}
+body[data-theme="computer-science"] .subject-hero{background:linear-gradient(125deg,#dce5ff 0%,#c4d1f4 48%,#f0f3ff 100%)}
+body[data-theme="computer-science"] .subject-photo{background:#172b55;border:8px solid #bdcdf2}
+body[data-theme="computer-science"] .focus-card{background:#e7edff;border-color:#c6d3f4}
+body[data-theme="computer-science"] .availability-band{background:#1b315f;color:#fff}
