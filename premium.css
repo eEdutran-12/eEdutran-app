@@ -286,3 +286,15 @@ body[data-theme="math"] .subject-hero .subject-photo > img ~ *,
 body[data-theme="coding"] .subject-hero .subject-photo > img ~ *{
   display: none !important;
 }
+
+/* 2026-12-14: real subject thumbnails on every level page card */
+.subject-grid .subject-card::before{content:none!important;display:none!important;background:none!important}
+.subject-grid .subject-card{display:flex;flex-direction:column;overflow:hidden;padding:0!important}
+.subject-grid .subject-card-image{display:block!important;width:100%!important;height:150px!important;min-height:150px;flex:0 0 150px;object-fit:cover;object-position:center}
+.subject-grid .subject-card .card-kicker,
+.subject-grid .subject-card h3,
+.subject-grid .subject-card p,
+.subject-grid .subject-card .card-arrow{margin-left:20px!important;margin-right:20px!important}
+.subject-grid .subject-card .card-kicker{margin-top:17px!important}
+.subject-grid .subject-card .card-arrow{padding-bottom:20px!important}
+@media(max-width:760px){.subject-grid .subject-card-image{height:165px!important;min-height:165px;flex-basis:165px}}
