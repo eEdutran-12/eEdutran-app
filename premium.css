@@ -137,3 +137,12 @@ body[data-theme="english"] h1 em,body[data-theme="english"] h2 em{color:#754096}
 body[data-theme="physics"] .subject-hero-copy h1,body[data-theme="chemistry"] .subject-hero-copy h1,body[data-theme="biology"] .subject-hero-copy h1,body[data-theme="math"] .subject-hero-copy h1,body[data-theme="english"] .subject-hero-copy h1{color:var(--ink)}
 body[data-theme="physics"] .subject-hero-copy p,body[data-theme="chemistry"] .subject-hero-copy p,body[data-theme="biology"] .subject-hero-copy p,body[data-theme="math"] .subject-hero-copy p,body[data-theme="english"] .subject-hero-copy p{color:var(--muted)}
 body[data-theme="physics"] .subject-hero .button,body[data-theme="chemistry"] .subject-hero .button,body[data-theme="biology"] .subject-hero .button,body[data-theme="math"] .subject-hero .button,body[data-theme="english"] .subject-hero .button{background:var(--accent);color:#fff}
+
+
+/* Subject-page image captions: separate editorial text, never an image sticker */
+.subject-photo{min-height:0;position:relative;overflow:visible;background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:stretch;gap:18px}
+.subject-photo>img{position:static;inset:auto;width:100%;height:auto;aspect-ratio:1.35;object-fit:cover;display:block;box-shadow:var(--shadow)}
+.subject-photo:after{display:none}
+.subject-photo-caption{position:static;z-index:auto;margin:0;padding:0 8px;text-align:center;font-family:'Dancing Script','Segoe Script',cursive;font-size:clamp(25px,2.5vw,36px);font-weight:600;line-height:1.2;letter-spacing:.01em;color:#7b6a9b;background:linear-gradient(100deg,#8064a9 0%,#c49b50 22%,#fff1b8 38%,#a879bd 54%,#d5ae59 70%,#8064a9 100%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 1px 0 rgba(255,255,255,.35);filter:drop-shadow(0 1px 1px rgba(95,70,120,.16));animation:subject-glitter 7s linear infinite}
+@keyframes subject-glitter{to{background-position:220% center}}
+@media(prefers-reduced-motion:reduce){.subject-photo-caption{animation:none}}
