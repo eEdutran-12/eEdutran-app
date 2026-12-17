@@ -2039,6 +2039,12 @@
 
                 if (event.data.success) {
 
+                    if (typeof gtag === 'function') {
+                        gtag('event', 'generate_lead', {
+                            method: 'website_callback_form'
+                        });
+                    }
+
                     form.reset();
 
                     showMessage(
