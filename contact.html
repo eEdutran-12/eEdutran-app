@@ -2030,20 +2030,26 @@
 
             window.addEventListener('message', function (event) {
 
-                // Apps Script HtmlService can postMessage through a nested
-                // sandbox frame, so validate its trusted Google origin rather
-                // than requiring event.source to equal the outer iframe window.
+                // Accept the response only from the submission iframe or
+                // from Google's Apps Script origins. Some sandboxed Google
+                // responses use an opaque ("null") origin, so the iframe
+                // source check covers that browser behaviour.
                 if (!submissionFrame) {
                     return;
                 }
 
-                // HtmlService may deliver its response from either Google origin.
-                const trustedGoogleOrigin =
-                    event.origin === 'https://script.google.com' ||
-                    event.origin === 'https://script.googleusercontent.com' ||
-                    event.origin.endsWith('.googleusercontent.com');
+                const expectedFrame =
+                    event.source === submissionFrame.contentWindow;
 
-                if (!trustedGoogleOrigin) {
+                const trustedGoogleOrigin =
+                    typeof event.origin === 'string' &&
+                    (
+                        event.origin === 'https://script.google.com' ||
+                        event.origin === 'https://script.googleusercontent.com' ||
+                        event.origin.endsWith('.googleusercontent.com')
+                    );
+
+                if (!expectedFrame && !trustedGoogleOrigin) {
                     return;
                 }
 
