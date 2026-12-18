@@ -1262,7 +1262,8 @@
   gtag('js', new Date());
   gtag('config', 'G-8CME9Z6YVK');
 </script>
-<meta name="description" content="Contact eEdutran Online Tutoring to ask about subjects, learning levels or admissions and request a free introductory lesson."></head>
+<meta name="description" content="Contact eEdutran Online Tutoring to ask about subjects, learning levels or admissions and request a free introductory lesson."><script src="https://www.google.com/recaptcha/api.js?render=6LfJ1OstAAAAAL5i8qgdIEeOqUL7ADtWsEW7euiD" async defer></script>
+</head>
 
 <body>
 
@@ -1941,266 +1942,149 @@
     ====================================================== -->
 
     <script>
+(function () {
+  'use strict';
 
-        /*
-         * Service worker registration retained.
-         */
+  const form = document.getElementById('callbackContactForm');
+  const submitButton = document.getElementById('submitButton');
+  const message = document.getElementById('formMessage');
 
-        if ('serviceWorker' in navigator) {
+  let submitting = false;
+  let fallbackTimer = null;
+  let responseHandled = false;
+  let activeResponseToken = '';
 
-            window.addEventListener('load', () => {
+  function showMessage(text, type) {
+    message.textContent = text;
+    message.className = type;
+    message.style.display = 'block';
+  }
 
-                navigator.serviceWorker.register('/sw.js')
+  function resetButton() {
+    submitting = false;
+    submitButton.disabled = false;
+    submitButton.textContent = 'SUBMIT & REQUEST CALLBACK ★';
+    if (fallbackTimer) {
+      clearTimeout(fallbackTimer);
+      fallbackTimer = null;
+    }
+  }
 
-                    .then(registration => {
+  window.addEventListener('message', function (event) {
+    if (
+      !event.data ||
+      event.data.type !== 'eedutran-form-result' ||
+      !submitting ||
+      responseHandled ||
+      !activeResponseToken ||
+      event.data.responseToken !== activeResponseToken
+    ) return;
 
-                        console.log(
-                            'Service worker registered:',
-                            registration.scope
-                        );
+    responseHandled = true;
+    resetButton();
 
-                    })
+    if (event.data.success === true) {
+      if (typeof gtag === 'function') {
+        gtag('event', 'generate_lead', { method: 'website_callback_form' });
+      }
+      form.reset();
+      showMessage(
+        '🎉 ' + (event.data.message ||
+          'Thank you! Your enquiry has been received successfully. We will contact you on WhatsApp shortly.'),
+        'success'
+      );
+    } else {
+      showMessage(
+        event.data.message ||
+        'We could not confirm the submission. Please contact us on WhatsApp at +44 7462 215924.',
+        'error'
+      );
+    }
+  });
 
-                    .catch(error => {
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
 
-                        console.error(
-                            'Service worker registration failed:',
-                            error
-                        );
+    message.textContent = '';
+    message.className = '';
+    message.style.display = 'none';
 
-                    });
+    if (submitting) return;
 
-            });
+    const selectedSubjects = form.querySelectorAll('input[name="subjects"]:checked');
+    if (selectedSubjects.length === 0) {
+      showMessage('Please select at least one subject before submitting.', 'error');
+      form.querySelector('.checkbox-grid').scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+      return;
+    }
 
+    if (!window.grecaptcha || typeof window.grecaptcha.execute !== 'function') {
+      showMessage('Security verification could not load. Please refresh the page and try again.', 'error');
+      return;
+    }
+
+    submitting = true;
+    responseHandled = false;
+
+    activeResponseToken =
+      (window.crypto && window.crypto.randomUUID)
+        ? window.crypto.randomUUID()
+        : (Date.now().toString(36) +
+           Math.random().toString(36).slice(2) +
+           Math.random().toString(36).slice(2));
+
+    let responseTokenInput = form.querySelector('input[name="responseToken"]');
+    if (!responseTokenInput) {
+      responseTokenInput = document.createElement('input');
+      responseTokenInput.type = 'hidden';
+      responseTokenInput.name = 'responseToken';
+      form.appendChild(responseTokenInput);
+    }
+    responseTokenInput.value = activeResponseToken;
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'VERIFYING & SUBMITTING...';
+    showMessage('Verifying your enquiry securely. Please wait.', 'info');
+
+    fallbackTimer = window.setTimeout(function () {
+      if (submitting) {
+        resetButton();
+        showMessage(
+          'We could not confirm the submission. Please check whether we have contacted you before submitting again, or message us on WhatsApp at +44 7462 215924.',
+          'info'
+        );
+      }
+    }, 20000);
+
+    window.grecaptcha.ready(function () {
+      window.grecaptcha.execute('6LfJ1OstAAAAAL5i8qgdIEeOqUL7ADtWsEW7euiD', {
+        action: 'submit_enquiry'
+      }).then(function (captchaToken) {
+        if (!submitting) return;
+
+        let captchaInput = form.querySelector('input[name="g-recaptcha-response"]');
+        if (!captchaInput) {
+          captchaInput = document.createElement('input');
+          captchaInput.type = 'hidden';
+          captchaInput.name = 'g-recaptcha-response';
+          form.appendChild(captchaInput);
         }
-
-    </script>
-
-
-    <!-- =====================================================
-         CALLBACK FORM SUBMISSION HANDLING
-    ====================================================== -->
-
-    <script>
-
-        (function () {
-
-            'use strict';
-
-            const form = document.getElementById('callbackContactForm');
-            const submitButton = document.getElementById('submitButton');
-            const message = document.getElementById('formMessage');
-            const submissionFrame = document.getElementById('submissionFrame');
-
-            let submitting = false;
-            let fallbackTimer = null;
-            let submissionStartedAt = 0;
-            let responseHandled = false;
-            let activeResponseToken = '';
-
-
-            function showMessage(text, type) {
-
-                message.textContent = text;
-                message.className = type;
-                message.style.display = 'block';
-
-            }
-
-
-            function resetButton() {
-
-                submitting = false;
-
-                submitButton.disabled = false;
-
-                submitButton.textContent =
-                    'SUBMIT & REQUEST CALLBACK ★';
-
-                if (fallbackTimer) {
-
-                    clearTimeout(fallbackTimer);
-                    fallbackTimer = null;
-
-                }
-
-            }
-
-
-            /* RECEIVE RESPONSE FROM THE FORM'S GOOGLE APPS SCRIPT IFRAME */
-
-            window.addEventListener('message', function (event) {
-
-                // Verify the one-time token generated for this exact
-                // form submission. This also works when Google HtmlService
-                // uses an opaque sandbox origin or a nested frame.
-                if (
-                    !event.data ||
-                    event.data.type !== 'eedutran-form-result' ||
-                    !submitting ||
-                    responseHandled ||
-                    !activeResponseToken ||
-                    event.data.responseToken !== activeResponseToken
-                ) {
-                    return;
-                }
-
-                responseHandled = true;
-                resetButton();
-
-                if (event.data.success === true) {
-
-                    if (typeof gtag === 'function') {
-                        gtag('event', 'generate_lead', {
-                            method: 'website_callback_form'
-                        });
-                    }
-
-                    form.reset();
-
-                    showMessage(
-                        '🎉 ' +
-                        (
-                            event.data.message ||
-                            'Thank you! Your enquiry has been received successfully. We will contact you on WhatsApp shortly.'
-                        ),
-                        'success'
-                    );
-
-                } else {
-
-                    showMessage(
-                        event.data.message ||
-                        'We could not confirm the submission. Please contact us on WhatsApp at +44 7462 215924.',
-                        'error'
-                    );
-
-                }
-
-            });
-
-            /* FORM SUBMISSION */
-
-            form.addEventListener('submit', function (event) {
-
-                message.textContent = '';
-                message.className = '';
-                message.style.display = 'none';
-
-
-                /* PREVENT DOUBLE SUBMISSION */
-
-                if (submitting) {
-
-                    event.preventDefault();
-                    return;
-
-                }
-
-
-                /* SUBJECT VALIDATION */
-
-                const selectedSubjects = form.querySelectorAll(
-                    'input[name="subjects"]:checked'
-                );
-
-
-                if (selectedSubjects.length === 0) {
-
-                    event.preventDefault();
-
-
-                    showMessage(
-
-                        'Please select at least one subject before submitting.',
-
-                        'error'
-
-                    );
-
-
-                    form.querySelector('.checkbox-grid').scrollIntoView({
-
-                        behavior: 'smooth',
-                        block: 'center'
-
-                    });
-
-
-                    return;
-
-                }
-
-
-                /* SUBMISSION IN PROGRESS */
-
-                submitting = true;
-                responseHandled = false;
-                submissionStartedAt = Date.now();
-
-                // Generate a fresh one-time token and send it with the form.
-                activeResponseToken =
-                    (window.crypto && window.crypto.randomUUID)
-                        ? window.crypto.randomUUID()
-                        : (
-                            Date.now().toString(36) +
-                            Math.random().toString(36).slice(2) +
-                            Math.random().toString(36).slice(2)
-                        );
-
-                let responseTokenInput =
-                    form.querySelector('input[name="responseToken"]');
-
-                if (!responseTokenInput) {
-                    responseTokenInput = document.createElement('input');
-                    responseTokenInput.type = 'hidden';
-                    responseTokenInput.name = 'responseToken';
-                    form.appendChild(responseTokenInput);
-                }
-
-                responseTokenInput.value = activeResponseToken;
-
-                submitButton.disabled = true;
-
-                submitButton.textContent = 'SUBMITTING...';
-
-
-                showMessage(
-
-                    'Sending your enquiry. Please wait and do not submit again.',
-
-                    'info'
-
-                );
-
-
-                /* TIMEOUT FALLBACK */
-
-                fallbackTimer = window.setTimeout(function () {
-
-                    if (submitting) {
-
-                        resetButton();
-
-
-                        showMessage(
-
-                            'Request sent, but confirmation timed out. If we do not message you soon, please contact us on WhatsApp at +44 7462 215924.',
-
-                            'info'
-
-                        );
-
-                    }
-
-                }, 12000);
-
-
-            });
-
-        })();
-
-    </script>
+        captchaInput.value = captchaToken;
+
+        // Native form submission to the existing Apps Script endpoint.
+        form.submit();
+      }).catch(function (error) {
+        console.error('reCAPTCHA execution failed:', error);
+        resetButton();
+        showMessage('Security verification failed to load. Please refresh and try again.', 'error');
+      });
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
