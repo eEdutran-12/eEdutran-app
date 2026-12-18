@@ -1996,6 +1996,7 @@
             let fallbackTimer = null;
             let submissionStartedAt = 0;
             let responseHandled = false;
+            let activeResponseToken = '';
 
 
             function showMessage(text, type) {
@@ -2030,34 +2031,16 @@
 
             window.addEventListener('message', function (event) {
 
-                // Accept the response only from the submission iframe or
-                // from Google's Apps Script origins. Some sandboxed Google
-                // responses use an opaque ("null") origin, so the iframe
-                // source check covers that browser behaviour.
-                if (!submissionFrame) {
-                    return;
-                }
-
-                const expectedFrame =
-                    event.source === submissionFrame.contentWindow;
-
-                const trustedGoogleOrigin =
-                    typeof event.origin === 'string' &&
-                    (
-                        event.origin === 'https://script.google.com' ||
-                        event.origin === 'https://script.googleusercontent.com' ||
-                        event.origin.endsWith('.googleusercontent.com')
-                    );
-
-                if (!expectedFrame && !trustedGoogleOrigin) {
-                    return;
-                }
-
+                // Verify the one-time token generated for this exact
+                // form submission. This also works when Google HtmlService
+                // uses an opaque sandbox origin or a nested frame.
                 if (
                     !event.data ||
                     event.data.type !== 'eedutran-form-result' ||
                     !submitting ||
-                    responseHandled
+                    responseHandled ||
+                    !activeResponseToken ||
+                    event.data.responseToken !== activeResponseToken
                 ) {
                     return;
                 }
@@ -2183,6 +2166,28 @@
                 submitting = true;
                 responseHandled = false;
                 submissionStartedAt = Date.now();
+
+                // Generate a fresh one-time token and send it with the form.
+                activeResponseToken =
+                    (window.crypto && window.crypto.randomUUID)
+                        ? window.crypto.randomUUID()
+                        : (
+                            Date.now().toString(36) +
+                            Math.random().toString(36).slice(2) +
+                            Math.random().toString(36).slice(2)
+                        );
+
+                let responseTokenInput =
+                    form.querySelector('input[name="responseToken"]');
+
+                if (!responseTokenInput) {
+                    responseTokenInput = document.createElement('input');
+                    responseTokenInput.type = 'hidden';
+                    responseTokenInput.name = 'responseToken';
+                    form.appendChild(responseTokenInput);
+                }
+
+                responseTokenInput.value = activeResponseToken;
 
                 submitButton.disabled = true;
 
