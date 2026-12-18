@@ -2046,6 +2046,59 @@
       return;
     }
 
+    // Validate the WhatsApp number against the selected country.
+    const countryCode = document.getElementById('countryCode').value;
+    const phoneInput = document.getElementById('whatsappNumber');
+    const phoneDigits = phoneInput.value.replace(/\\D/g, '');
+
+    const phoneRules = {
+      '+44': digits => digits.length === 10 || (digits.length === 11 && digits.startsWith('0')),
+      '+1': digits => digits.length === 10,
+      '+91': digits => digits.length === 10,
+      '+971': digits => digits.length === 9,
+      '+65': digits => digits.length === 8,
+      '+61': digits => digits.length === 9 || (digits.length === 10 && digits.startsWith('0')),
+      '+966': digits => digits.length === 9,
+      '+974': digits => digits.length === 8,
+      '+968': digits => digits.length === 8,
+      '+965': digits => digits.length === 8,
+      '+60': digits => digits.length === 9 || digits.length === 10,
+      '+852': digits => digits.length === 8,
+      '+353': digits => digits.length >= 7 && digits.length <= 9,
+      'other': digits => digits.length >= 7 && digits.length <= 15
+    };
+
+    const isValidPhone = phoneRules[countryCode]
+      ? phoneRules[countryCode](phoneDigits)
+      : false;
+
+    if (!isValidPhone) {
+      const expectedLengths = {
+        '+44': '10 digits (or 11 digits starting with 0)',
+        '+1': '10 digits',
+        '+91': '10 digits',
+        '+971': '9 digits',
+        '+65': '8 digits',
+        '+61': '9 digits (or 10 digits starting with 0)',
+        '+966': '9 digits',
+        '+974': '8 digits',
+        '+968': '8 digits',
+        '+965': '8 digits',
+        '+60': '9 or 10 digits',
+        '+852': '8 digits',
+        '+353': '7 to 9 digits',
+        'other': '7 to 15 digits'
+      };
+
+      showMessage(
+        'Please enter a valid WhatsApp number for the selected country. Expected: ' +
+        (expectedLengths[countryCode] || 'a valid number') + '.',
+        'error'
+      );
+      phoneInput.focus();
+      return;
+    }
+
     if (!window.grecaptcha || typeof window.grecaptcha.execute !== 'function') {
       showMessage('Security verification could not load. Please refresh the page and try again.', 'error');
       return;
