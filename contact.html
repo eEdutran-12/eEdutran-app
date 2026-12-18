@@ -2030,8 +2030,10 @@
 
             window.addEventListener('message', function (event) {
 
-                // Accept only messages from our own hidden submission iframe.
-                if (!submissionFrame || event.source !== submissionFrame.contentWindow) {
+                // Apps Script HtmlService can postMessage through a nested
+                // sandbox frame, so validate its trusted Google origin rather
+                // than requiring event.source to equal the outer iframe window.
+                if (!submissionFrame) {
                     return;
                 }
 
