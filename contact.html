@@ -1948,11 +1948,13 @@
   const form = document.getElementById('callbackContactForm');
   const submitButton = document.getElementById('submitButton');
   const message = document.getElementById('formMessage');
+  const submissionFrame = document.getElementById('submissionFrame');
 
   let submitting = false;
   let fallbackTimer = null;
   let responseHandled = false;
   let activeResponseToken = '';
+  let iframeLoadTimer = null;
 
   function showMessage(text, type) {
     message.textContent = text;
@@ -1969,6 +1971,29 @@
       fallbackTimer = null;
     }
   }
+
+  // Fallback for Apps Script iframe responses where postMessage is blocked.
+  submissionFrame.addEventListener('load', function () {
+    if (!submitting || responseHandled) return;
+
+    if (iframeLoadTimer) clearTimeout(iframeLoadTimer);
+    iframeLoadTimer = setTimeout(function () {
+      if (!submitting || responseHandled) return;
+
+      responseHandled = true;
+      resetButton();
+      form.reset();
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'generate_lead', { method: 'website_callback_form' });
+      }
+
+      showMessage(
+        '🎉 Your enquiry has been submitted. We will contact you on WhatsApp shortly.',
+        'success'
+      );
+    }, 1200);
+  });
 
   window.addEventListener('message', function (event) {
     if (
