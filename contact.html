@@ -1990,9 +1990,12 @@
             const form = document.getElementById('callbackContactForm');
             const submitButton = document.getElementById('submitButton');
             const message = document.getElementById('formMessage');
+            const submissionFrame = document.getElementById('submissionFrame');
 
             let submitting = false;
             let fallbackTimer = null;
+            let submissionStartedAt = 0;
+            let responseHandled = false;
 
 
             function showMessage(text, type) {
@@ -2023,21 +2026,38 @@
             }
 
 
-            /* RECEIVE RESPONSE FROM GOOGLE APPS SCRIPT */
+            /* RECEIVE RESPONSE FROM THE FORM'S GOOGLE APPS SCRIPT IFRAME */
 
             window.addEventListener('message', function (event) {
 
+                // Accept only messages from our own hidden submission iframe.
+                if (!submissionFrame || event.source !== submissionFrame.contentWindow) {
+                    return;
+                }
+
+                // HtmlService may deliver its response from either Google origin.
+                const trustedGoogleOrigin =
+                    event.origin === 'https://script.google.com' ||
+                    event.origin === 'https://script.googleusercontent.com' ||
+                    event.origin.endsWith('.googleusercontent.com');
+
+                if (!trustedGoogleOrigin) {
+                    return;
+                }
+
                 if (
                     !event.data ||
-                    event.data.type !== 'eedutran-form-result'
+                    event.data.type !== 'eedutran-form-result' ||
+                    !submitting ||
+                    responseHandled
                 ) {
                     return;
                 }
 
+                responseHandled = true;
                 resetButton();
 
-
-                if (event.data.success) {
+                if (event.data.success === true) {
 
                     if (typeof gtag === 'function') {
                         gtag('event', 'generate_lead', {
@@ -2048,34 +2068,53 @@
                     form.reset();
 
                     showMessage(
-
                         '🎉 ' +
-
                         (
                             event.data.message ||
-
                             'Thank you! Your enquiry has been received successfully. We will contact you on WhatsApp shortly.'
                         ),
-
                         'success'
-
                     );
 
                 } else {
 
                     showMessage(
-
                         event.data.message ||
-
-                        'Could not complete submission. Please message us on WhatsApp at +44 7462 215924.',
-
+                        'We could not confirm the submission. Please contact us on WhatsApp at +44 7462 215924.',
                         'error'
-
                     );
 
                 }
 
             });
+
+            // A completed iframe navigation tells us the server responded,
+            // even if the browser blocks or drops the cross-frame message.
+            if (submissionFrame) {
+                submissionFrame.addEventListener('load', function () {
+                    if (!submitting || responseHandled || !submissionStartedAt) {
+                        return;
+                    }
+
+                    // Ignore an initial/blank iframe load and wait for the
+                    // actual response navigation.
+                    if (Date.now() - submissionStartedAt < 500) {
+                        return;
+                    }
+
+                    // Do not claim success without the explicit server message.
+                    if (fallbackTimer) {
+                        clearTimeout(fallbackTimer);
+                        fallbackTimer = null;
+                    }
+
+                    resetButton();
+                    showMessage(
+                        'Your form reached the response page, but the confirmation could not be read. Please do not submit again; we will check your enquiry. If urgent, contact us on WhatsApp at +44 7462 215924.',
+                        'info'
+                    );
+                });
+            }
 
 
             /* FORM SUBMISSION */
@@ -2134,6 +2173,8 @@
                 /* SUBMISSION IN PROGRESS */
 
                 submitting = true;
+                responseHandled = false;
+                submissionStartedAt = Date.now();
 
                 submitButton.disabled = true;
 
