@@ -125,7 +125,7 @@
  </div>
  <div class="about-hero-media"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1200&q=85" alt="Students learning together"><div class="about-hero-note">A more thoughtful approach to online learning.</div></div>
 </section>
-<section class="about-video" aria-label="eEdutran introduction video"><div class="about-video-inner"><span class="eyebrow">Get to know eEdutran</span><h2>See learning the eEdutran way.</h2><p>Discover our approach to personalised online tutoring and how we help learners build understanding and confidence.</p><div class="about-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/lBBjjcIUG5M?cc_load_policy=0" title="eEdutran Online Tutoring – Introduction" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div></section>
+<section class="about-video" aria-label="eEdutran introduction video"><div class="about-video-inner"><span class="eyebrow">Get to know eEdutran</span><h2>See learning the eEdutran way.</h2><p>Discover our approach to personalised online tutoring and how we help learners build understanding and confidence.</p><div class="about-video-frame"><button class="video-facade" type="button" data-video-id="lBBjjcIUG5M" data-video-title="eEdutran Online Tutoring – Introduction" aria-label="Play eEdutran Online Tutoring – Introduction"><img src="https://i.ytimg.com/vi/lBBjjcIUG5M/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/lBBjjcIUG5M/hqdefault.jpg'"><span class="video-play-button" aria-hidden="true">▶</span></button></div></div></section>
 <section class="about-intro"><span class="eyebrow">Our purpose</span><h2>Make good learning<br><em>feel within reach.</em></h2><p>We understand that every learner arrives with a different set of strengths, questions and ambitions. Our aim is to make high-quality subject support more approachable: clear explanations, purposeful practice and direct communication between families and the tutors working with their children.</p></section>
 <section class="section-wrap" style="padding-top:0"><div class="section-heading"><div><span class="eyebrow">What guides us</span><h2>The principles behind<br><em>every lesson.</em></h2></div><p>We want students to leave a lesson with more than completed work. They should understand the ideas more clearly and feel better equipped to use them.</p></div>
 <div class="about-values">
@@ -155,5 +155,21 @@
 function toggleDropdown(event){event.stopPropagation();const menu=document.getElementById('subjectsDropdown');if(menu)menu.classList.toggle('show');}
 function toggleLevel(event,id){event.stopPropagation();const panel=document.getElementById(id);if(panel)panel.classList.toggle('active');}
 document.addEventListener('click',function(event){if(!event.target.closest('.dropdown')){const menu=document.getElementById('subjectsDropdown');if(menu)menu.classList.remove('show');}});
+</script>
+<script>
+document.querySelectorAll('.video-facade').forEach(function(button){
+  button.addEventListener('click',function(){
+    const videoId=button.getAttribute('data-video-id');
+    const videoTitle=button.getAttribute('data-video-title');
+    const iframe=document.createElement('iframe');
+    iframe.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?cc_load_policy=0&autoplay=1';
+    iframe.title=videoTitle;
+    iframe.loading='eager';
+    iframe.referrerPolicy='strict-origin-when-cross-origin';
+    iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen=true;
+    button.replaceWith(iframe);
+  });
+});
 </script>
 </body></html>

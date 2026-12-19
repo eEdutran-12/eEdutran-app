@@ -557,3 +557,16 @@ body[data-theme="home"] .subject-card p{color:#40565a!important}
 body[data-theme="home"] .subject-card .card-kicker{color:#9a4e32!important}
 body[data-theme="home"] .closing-cta{background:linear-gradient(118deg,#482e59 0%,#9c4e62 58%,#d47752 100%)!important}
 @media(max-width:760px){body[data-theme="home"] .home-hero{background:linear-gradient(150deg,#fff0dc 0%,#e2f0ed 55%,#dce8f7 100%)!important}}
+
+
+/* Performance: YouTube players are created only after a visitor presses play.
+   The facade keeps the existing 16:9 frame and uses the video's own thumbnail. */
+.homepage-video-frame,.about-video-frame{position:relative;aspect-ratio:16/9;overflow:hidden}
+.video-facade{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;margin:0;overflow:hidden;cursor:pointer;background:#18251f;color:#fff}
+.video-facade img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.video-play-button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:76px;height:76px;padding-left:5px;border:2px solid rgba(255,255,255,.95);border-radius:50%;background:rgba(17,49,43,.88);color:#fff;font:700 29px/1 Arial,sans-serif;box-shadow:0 5px 22px rgba(0,0,0,.28);transition:transform .18s ease,background .18s ease}
+.video-facade:hover .video-play-button{transform:translate(-50%,-50%) scale(1.08);background:#174d59}
+.video-facade:focus-visible{outline:4px solid #d9b36d;outline-offset:-6px}
+.video-facade:focus-visible .video-play-button{box-shadow:0 0 0 5px rgba(255,255,255,.45),0 5px 22px rgba(0,0,0,.28)}
+.homepage-video-frame iframe,.about-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(prefers-reduced-motion:reduce){.video-play-button{transition:none}}
