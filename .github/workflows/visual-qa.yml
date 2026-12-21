@@ -1,0 +1,77 @@
+name: Website visual QA
+on:
+  workflow_dispatch:
+  deployment_status:
+  schedule:
+    - cron: '30 3 * * 0'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/visual-qa.yml'
+permissions:
+  contents: read
+jobs:
+  visual:
+    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Audit live website
+        run: |
+          mkdir -p qa
+          cat > audit.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('fs');
+          (async()=>{
+            const base='https://eedutran.co.uk';
+            const sitemap=await fetch(base+'/sitemap.xml');
+            if(!sitemap.ok) throw Error('Sitemap HTTP '+sitemap.status);
+            const urls=[...new Set([... (await sitemap.text()).matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(m=>m[1].trim()).filter(u=>new URL(u).hostname.replace(/^www\./,'')==='eedutran.co.uk'))];
+            if(!urls.length) throw Error('Empty sitemap');
+            const browser=await chromium.launch();
+            const results=[], links=new Set();
+            for(const [mode,viewport] of Object.entries({desktop:{width:1440,height:900},mobile:{width:390,height:844}})){
+              const page=await browser.newPage({viewport});
+              for(const [i,url] of urls.entries()){
+                const row={url,mode,errors:[],warnings:[]};
+                try{
+                  const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
+                  if(!response?.ok()) row.errors.push('HTTP '+response?.status());
+                  await page.evaluate(async()=>{for(const im of document.images) im.loading='eager'; await document.fonts.ready;});
+                  await page.waitForTimeout(500);
+                  const data=await page.evaluate(()=>({title:document.title,canonical:document.querySelector('link[rel=canonical]')?.href,overflow:document.documentElement.scrollWidth>innerWidth+4,images:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),links:[...document.querySelectorAll('a[href]')].map(a=>a.href),blog:[...document.querySelectorAll('header a,nav a')].some(a=>/blog|learning hub/i.test(a.textContent))}));
+                  if(!data.title) row.errors.push('Missing title');
+                  if(!data.canonical) row.warnings.push('Missing canonical');
+                  if(data.overflow) row.warnings.push('Horizontal overflow');
+                  if(data.images.length) row.errors.push(...data.images.map(x=>'Broken image '+x));
+                  if(!data.blog&&!/\/blog\/?$|\/blog\/index\.html$/.test(new URL(url).pathname)) row.warnings.push('Blog navigation not detected');
+                  for(const l of data.links){try{const u=new URL(l);if(u.protocol==='https:'&&u.hostname.replace(/^www\./,'')==='eedutran.co.uk'){u.hash='';links.add(u.href)}}catch{}}
+                  await page.screenshot({path:'qa/'+mode+'-'+i+'.png',fullPage:true,timeout:20000});
+                }catch(e){row.errors.push(String(e))}
+                results.push(row);
+              }
+              await page.close();
+            }
+            await browser.close();
+            const broken=[];
+            const pending=[...links];
+            await Promise.all(Array.from({length:8},async()=>{while(pending.length){const url=pending.pop();try{const r=await fetch(url,{signal:AbortSignal.timeout(15000)});if(!r.ok)broken.push({url,status:r.status});await r.body?.cancel()}catch(e){broken.push({url,error:String(e)})}}}));
+            fs.writeFileSync('qa/report.json',JSON.stringify({urls:urls.length,results,broken},null,2));
+            const errors=results.filter(r=>r.errors.length).length;
+            console.log({pages:urls.length,checks:results.length,errors,broken:broken.length});
+            if(errors||broken.length)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node audit.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: website-visual-qa
+          path: qa/
+          retention-days: 7
