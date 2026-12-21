@@ -62,7 +62,7 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="premium.css?v=20261218-clickable-cards">
+    <link rel="stylesheet" href="premium.css?v=20261221-phase2-accessible">
 
     <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
 
@@ -313,7 +313,7 @@
         /* FREE TRIAL BUTTON */
 
         .header-cta-btn {
-            background: #e58e26;
+            background: #8a4a16;
             border: 2px solid #fff200;
             color: #ffffff;
 
@@ -337,7 +337,7 @@
         .header-cta-btn:hover {
             transform: scale(1.05);
             box-shadow: 0 0 12px #fff200;
-            background: #f39c12;
+            background: #784010;
         }
 
         /* =====================================================
@@ -1275,7 +1275,7 @@
 
         <a href="/" class="logo-container">
             <img
-                src="eedutran-logo.png"
+                src="eedutran-logo-display.webp"
                 alt="eEdutran Online Tutoring"
                 class="site-logo"
             >
@@ -1968,28 +1968,8 @@
     }
   }
 
-  // Fallback for Apps Script iframe responses where postMessage is blocked.
-  submissionFrame.addEventListener('load', function () {
-    if (!submitting || responseHandled) return;
-
-    if (iframeLoadTimer) clearTimeout(iframeLoadTimer);
-    iframeLoadTimer = setTimeout(function () {
-      if (!submitting || responseHandled) return;
-
-      responseHandled = true;
-      resetButton();
-      form.reset();
-
-      if (typeof gtag === 'function') {
-        gtag('event', 'generate_lead', { method: 'website_callback_form' });
-      }
-
-      showMessage(
-        '🎉 Your enquiry has been submitted. We will contact you on WhatsApp shortly.',
-        'success'
-      );
-    }, 1200);
-  });
+  // A loaded iframe is not proof that Apps Script accepted an enquiry.
+  // Wait for the token-matched result or the existing confirmation timeout.
 
   window.addEventListener('message', function (event) {
     if (
