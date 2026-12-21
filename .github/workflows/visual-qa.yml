@@ -53,6 +53,49 @@ jobs:
                   if(data.images.length) row.errors.push(...data.images.map(x=>'Broken image '+x));
                   if(!data.blog&&!/\/blog\/?$|\/blog\/index\.html$/.test(new URL(url).pathname)) row.warnings.push('Blog navigation not detected');
                   for(const l of data.links){try{const u=new URL(l);if(u.protocol==='https:'&&u.hostname.replace(/^www\./,'')==='eedutran.co.uk'){u.hash='';links.add(u.href)}}catch{}}
+                  // Check live dropdown expansion and every visible single-destination card.
+                  const dropdown=page.locator('.dropbtn').first();
+                  if(await dropdown.count() && await dropdown.isVisible()){
+                    await dropdown.click({timeout:5000});
+                    const menu=page.locator('#subjectsDropdown');
+                    if(!await menu.isVisible()) row.errors.push('Levels dropdown did not open');
+                    else {
+                      row.dropdown=0;
+                      for(const b of await menu.locator('.level-btn,.level-accordion-btn').all()){
+                        await b.click({timeout:5000});
+                        const open=await menu.locator('.subjects-list.active,.sub-subject-list.active').count();
+                        if(!open)row.errors.push('Level did not expand: '+await b.innerText());
+                        else row.dropdown++;
+                      }
+                    }
+                    await dropdown.click({timeout:5000});
+                    if(await menu.isVisible())row.errors.push('Levels dropdown did not close');
+                  }
+                  row.cards=0;
+                  const cards=page.locator('a.focus-card,a.article-cta,.corner-article,.focus-card[data-card-link],.article-cta:not(a)');
+                  for(const card of await cards.all()){
+                    if(!await card.isVisible())continue;
+                    await card.evaluate(c=>c.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+                    const probe=await card.evaluate(c=>{
+                      const a=c.matches('a[href]')?c:c.querySelector('a[href]');
+                      if(!a)return null;
+                      const r=c.getBoundingClientRect();
+                      const x=r.left+Math.min(12,r.width/2),y=r.top+Math.min(12,r.height/2);
+                      const hit=document.elementFromPoint(x,y);
+                      return {href:a.href,hit:!!hit&&hit.closest('a[href]')===a,visible:y>=0&&y<innerHeight};
+                    });
+                    if(!probe)continue;
+                    if(probe.visible&&!probe.hit)row.errors.push('Card corner click target missing: '+probe.href);
+                    if(probe.visible&&probe.hit){
+                      row.cards++;
+                      if(row.cards===1){
+                        await page.evaluate(()=>{window.__qaClicked=null;document.addEventListener('click',e=>{const a=e.target.closest('a[href]');window.__qaClicked=a?.href||null;e.preventDefault();e.stopImmediatePropagation();},{capture:true,once:true});});
+                        await card.click({position:{x:12,y:12},timeout:5000});
+                        if(await page.evaluate(()=>window.__qaClicked)!==probe.href)row.errors.push('Actual card click did not reach destination: '+probe.href);
+                      }
+                    }
+                  }
+                  await page.evaluate(()=>window.scrollTo(0,0));
                   await page.screenshot({path:'qa/'+mode+'-'+i+'.png',fullPage:true,timeout:20000});
                 }catch(e){row.errors.push(String(e))}
                 results.push(row);
@@ -65,7 +108,7 @@ jobs:
             await Promise.all(Array.from({length:8},async()=>{while(pending.length){const url=pending.pop();try{const r=await fetch(url,{signal:AbortSignal.timeout(15000)});if(!r.ok)broken.push({url,status:r.status});await r.body?.cancel()}catch(e){broken.push({url,error:String(e)})}}}));
             fs.writeFileSync('qa/report.json',JSON.stringify({urls:urls.length,results,broken},null,2));
             const errors=results.filter(r=>r.errors.length).length;
-            console.log({pages:urls.length,checks:results.length,errors,broken:broken.length});
+            console.log({pages:urls.length,checks:results.length,errors,broken:broken.length,cardHitTests:results.reduce((n,r)=>n+(r.cards||0),0),dropdownExpansions:results.reduce((n,r)=>n+(r.dropdown||0),0)});
             if(errors||broken.length)process.exitCode=1;
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
