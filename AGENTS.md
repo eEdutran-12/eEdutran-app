@@ -14,3 +14,8 @@ Every new or updated Learning Hub article must have its listing presented in the
 ## Whole-card navigation (owner-approved 21 December 2026)
 
 Every navigation card with one destination must be clickable throughout its visible area, not only on its text link. Prefer native anchor cards. Keep the required blue article markup and shared full-card CSS; for single-destination `div.focus-card`, add `data-card-link` to stretch its existing link. Article CTA cards use the same shared behavior. Keep informational cards and cards containing multiple genuinely different destinations non-clickable as a whole, with each link independently usable. Preserve keyboard focus, URLs, link text, and the original card design. Check desktop and touch sizes.
+
+
+## Blog navigation (owner-approved 21 December 2026)
+
+Every content and service page must provide a visible top-panel link to the Learning Hub (`blog.html`), labelled Blog on main site pages and Learning Hub on article/corner pages. Do not duplicate the current Learning Hub link on its own landing page. Keep original relative paths, responsive header behavior and existing navigation controls.
