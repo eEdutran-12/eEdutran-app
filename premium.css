@@ -580,3 +580,33 @@ body[data-theme="home"] .closing-cta{background:linear-gradient(118deg,#482e59 0
 .corner-article>a{color:#a34d39!important;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .corner-article>a:focus-visible{outline:3px solid #b58b50;outline-offset:4px}
 @media(max-width:620px){.corner-article>h2{font-size:clamp(23px,6vw,30px)}}
+
+
+/* Whole-card navigation: keep the real link, its destination and keyboard semantics.
+   Only single-destination cards are stretched; multi-link content stays independent. */
+:is(.corner-article,.focus-card[data-card-link],.article-cta){
+  position:relative;
+  isolation:isolate;
+  cursor:pointer;
+}
+:is(.corner-article,.focus-card[data-card-link],.article-cta) a[href]{
+  position:static;
+  transform:none!important;
+}
+:is(.corner-article,.focus-card[data-card-link],.article-cta) a[href]::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  cursor:pointer;
+}
+:is(.corner-article,.focus-card[data-card-link],.article-cta):has(a:focus-visible),
+:is(a.corner-card,a.corner-link):focus-visible{
+  outline:3px solid #b58b50;
+  outline-offset:4px;
+}
+@media(hover:hover) and (pointer:fine){
+  :is(.corner-article,.focus-card[data-card-link],.article-cta):hover{
+    box-shadow:0 14px 30px rgba(28,48,46,.15);
+  }
+}
