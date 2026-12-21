@@ -1,0 +1,132 @@
+name: Website technical SEO QA
+on:
+  workflow_dispatch:
+  deployment_status:
+permissions:
+  contents: read
+concurrency:
+  group: technical-seo-live
+  cancel-in-progress: true
+jobs:
+  technical:
+    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm init -y
+          npm install --save-exact playwright@1.56.1 @axe-core/playwright@4.10.2
+          npx playwright install --with-deps chromium
+      - name: Audit all public sitemap URLs
+        run: |
+          mkdir -p technical-qa
+          cat > audit.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const {AxeBuilder}=require('@axe-core/playwright');
+          const fs=require('fs');
+          const base='https://eedutran.co.uk';
+          (async()=>{
+            const urls=[...(await (await fetch(base+'/sitemap.xml')).text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]);
+            if(!urls.length)throw Error('Empty sitemap');
+            const redirects=[];
+            for(const url of ['http://eedutran.co.uk/','http://www.eedutran.co.uk/','https://www.eedutran.co.uk/','https://eedutran.co.uk/']){
+              try{const r=await fetch(url,{signal:AbortSignal.timeout(15000)}); redirects.push({url,final:r.url,status:r.status});await r.body.cancel()}catch(e){redirects.push({url,error:String(e)})}
+            }
+            const robots=await (await fetch(base+'/robots.txt')).text();
+            const browser=await chromium.launch();
+            const results=[], external=new Set();
+            const pending=[...urls];
+            await Promise.all(Array.from({length:4},async()=>{
+              const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:1,hasTouch:true});
+              await ctx.route(/https:\/\/(?:www\.google-analytics\.com|region1\.google-analytics\.com|www\.googletagmanager\.com)\/.*/,r=>r.abort());
+              while(pending.length){
+                const url=pending.shift(), page=await ctx.newPage(), row={url};
+                try{
+                  const res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});row.status=res.status();
+                  await page.waitForTimeout(300);
+                  const d=await page.evaluate(()=>{
+                    const schemas=[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>{try{JSON.parse(x.textContent);return true}catch{return false}});
+                    return {title:document.title,canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content,lang:document.documentElement.lang,h1:document.querySelectorAll('h1').length,schemas,missingAlt:[...document.images].filter(i=>!i.hasAttribute('alt')).length,overflow:document.documentElement.scrollWidth>innerWidth+2,links:[...document.querySelectorAll('a[href]')].map(x=>x.href).filter(h=>/^https?:/.test(h)&&/(^|\.)((aqa|ocr)\.org\.uk|pearson\.com|cambridgeinternational\.org)$/.test(new URL(h).hostname))};
+                  });
+                  d.links.forEach(x=>external.add(x.split('#')[0]));delete d.links;Object.assign(row,d);
+                  const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+                  row.violations=a.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}));
+                  if(url===base+'/'||url===base+'/about.html'){
+                    const f=page.locator('.video-facade');row.video={count:await f.count(),iframeBeforeClick:await page.locator('iframe[src*="youtube"]').count()};
+                    if(await f.count()){await f.first().scrollIntoViewIfNeeded();await page.waitForTimeout(400);row.video.thumbnailLoaded=await f.first().locator('img').evaluate(i=>i.complete&&i.naturalWidth>0);await f.first().click();row.video.iframeAfterClick=await page.locator('iframe[src*="youtube"]').count();}
+                  }
+                  if(url===base+'/contact.html'){
+                    const form=page.locator('#callbackContactForm');row.form={visible:await form.isVisible(),actionHttps:(await form.getAttribute('action')).startsWith('https://script.google.com/'),whatsapp:[...new Set(await page.locator('a[href*="wa.me"]').evaluateAll(xs=>xs.map(x=>x.href)))],year4:await form.locator('input[value="Year 4"]').count()};
+                    await form.locator('#studentName').fill('QA validation only');
+                    await form.locator('input[value="Year 7"]').check();
+                    await form.locator('#whatsappNumber').fill('123');
+                    await form.locator('#submitButton').click();
+                    row.form.noSubjectRejected=(await page.locator('#formMessage').innerText()).includes('select at least one subject');
+                    await form.locator('input[name=subjects]').first().check();
+                    await form.locator('#submitButton').click();
+                    row.form.badPhoneRejected=(await page.locator('#formMessage').innerText()).includes('valid WhatsApp number');
+                    // Do not submit a live lead or bypass reCAPTCHA.
+                  }
+                }catch(e){row.error=String(e)}
+                results.push(row);await page.close();
+              }
+              await ctx.close();
+            }));
+            await browser.close();
+            const links=[], todo=[...external];await Promise.all(Array.from({length:5},async()=>{while(todo.length){const url=todo.shift();try{let r=await fetch(url,{redirect:'follow',signal:AbortSignal.timeout(15000)});links.push({url,status:r.status,final:r.url});await r.body?.cancel()}catch(e){links.push({url,error:String(e)})}}}));
+            const report={pages:results,redirects,robots,external:links};
+            fs.writeFileSync('technical-qa/report.json',JSON.stringify(report,null,2));
+            const violations={};for(const p of results)for(const v of p.violations||[]){const a=violations[v.id]??={pages:0,nodes:0,examples:[]};a.pages++;a.nodes+=v.nodes.length;if(a.examples.length<2)a.examples.push({url:p.url,node:v.nodes[0]})}
+            console.log(JSON.stringify({pages:results.length,errors:results.filter(p=>p.error||p.status!==200),invalidSchema:results.filter(p=>!p.schemas?.length||p.schemas.includes(false)).map(p=>p.url),canonicalMismatch:results.filter(p=>p.canonical!==p.url).map(p=>({url:p.url,canonical:p.canonical})),h1:results.filter(p=>p.h1!==1).map(p=>p.url),missingAlt:results.reduce((n,p)=>n+(p.missingAlt||0),0),overflow:results.filter(p=>p.overflow).map(p=>p.url),violations,redirects,robots,external:{total:links.length,non200:links.filter(x=>x.status!==200)},forms:results.filter(x=>x.form).map(x=>x.form),videos:results.filter(x=>x.video).map(x=>({url:x.url,...x.video}))},null,2));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node audit.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: technical-seo-report
+          path: technical-qa
+          retention-days: 14
+  lighthouse:
+    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [home, about, contact, math, blog]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Lighthouse desktop and mobile
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          npm init -y
+          npm install lighthouse@12
+          mkdir -p lighthouse
+          url="https://eedutran.co.uk/"
+          if [ "$TARGET" != home ]; then url="https://eedutran.co.uk/$TARGET.html"; fi
+          for mode in mobile desktop; do
+            flags=()
+            if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi
+            npx lighthouse "$url" "${flags[@]}" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="lighthouse/$mode.json" --quiet
+          done
+          node - <<'JS'
+          const fs=require('fs');
+          for(const mode of ['mobile','desktop']){
+            const r=JSON.parse(fs.readFileSync('lighthouse/'+mode+'.json'));
+            const ids=['largest-contentful-paint','cumulative-layout-shift','total-blocking-time','speed-index','first-contentful-paint','unused-javascript','render-blocking-resources','uses-optimized-images','uses-responsive-images','modern-image-formats'];
+            console.log(JSON.stringify({url:r.finalDisplayedUrl,mode,scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])),metrics:Object.fromEntries(ids.filter(k=>r.audits[k]).map(k=>[k,{value:r.audits[k].numericValue,display:r.audits[k].displayValue,score:r.audits[k].score}]))},null,2))
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.target }}
+          path: lighthouse
+          retention-days: 14
