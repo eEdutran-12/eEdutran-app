@@ -51,7 +51,7 @@ jobs:
                   if(!data.canonical) row.warnings.push('Missing canonical');
                   if(data.overflow) row.warnings.push('Horizontal overflow');
                   if(data.images.length) row.errors.push(...data.images.map(x=>'Broken image '+x));
-                  if(!data.blog&&!/\/blog\/?$|\/blog\/index\.html$/.test(new URL(url).pathname)) row.warnings.push('Blog navigation not detected');
+                  if(!data.blog&&!/\/blog\/?$|\/blog\.html$|\/blog\/index\.html$/.test(new URL(url).pathname)) row.warnings.push('Blog navigation not detected');
                   for(const l of data.links){try{const u=new URL(l);if(u.protocol==='https:'&&u.hostname.replace(/^www\./,'')==='eedutran.co.uk'){u.hash='';links.add(u.href)}}catch{}}
                   // Check live dropdown expansion and every visible single-destination card.
                   const dropdown=page.locator('.dropbtn').first();
@@ -63,7 +63,7 @@ jobs:
                       row.dropdown=0;
                       for(const b of await menu.locator('.level-btn,.level-accordion-btn').all()){
                         await b.click({timeout:5000});
-                        const open=await menu.locator('.subjects-list.active,.sub-subject-list.active').count();
+                        const open=await b.evaluate(el=>{const p=el.nextElementSibling;return !!p&&p.getBoundingClientRect().height>0&&!!p.querySelector('a[href]')});
                         if(!open)row.errors.push('Level did not expand: '+await b.innerText());
                         else row.dropdown++;
                       }
@@ -72,7 +72,7 @@ jobs:
                     if(await menu.isVisible())row.errors.push('Levels dropdown did not close');
                   }
                   row.cards=0;
-                  const cards=page.locator('a.focus-card,a.article-cta,.corner-article,.focus-card[data-card-link],.article-cta:not(a)');
+                  const cards=page.locator('a.focus-card,a.subject-card,a.level-card,a.corner-card,a.article-cta,.corner-article,.focus-card[data-card-link],.article-cta:not(a)');
                   for(const card of await cards.all()){
                     if(!await card.isVisible())continue;
                     await card.evaluate(c=>c.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
@@ -109,7 +109,7 @@ jobs:
             fs.writeFileSync('qa/report.json',JSON.stringify({urls:urls.length,results,broken},null,2));
             const errors=results.filter(r=>r.errors.length).length;
             console.log({pages:urls.length,checks:results.length,errors,broken:broken.length,cardHitTests:results.reduce((n,r)=>n+(r.cards||0),0),dropdownExpansions:results.reduce((n,r)=>n+(r.dropdown||0),0)});
-            if(errors||broken.length)process.exitCode=1;
+            if(errors||broken.length){console.log(JSON.stringify({errors:results.filter(r=>r.errors.length),broken},null,2));process.exitCode=1;}
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
           node audit.cjs
