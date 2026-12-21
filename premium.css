@@ -570,3 +570,13 @@ body[data-theme="home"] .closing-cta{background:linear-gradient(118deg,#482e59 0
 .video-facade:focus-visible .video-play-button{box-shadow:0 0 0 5px rgba(255,255,255,.45),0 5px 22px rgba(0,0,0,.28)}
 .homepage-video-frame iframe,.about-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(prefers-reduced-motion:reduce){.video-play-button{transition:none}}
+
+
+/* Mandatory Learning Hub article cards: same visual standard as the original GCSE Special feature. */
+.article-card-list{width:100%;max-width:952px;margin:24px auto;display:block;box-sizing:border-box}
+.corner-article{padding:22px;margin:24px 0;box-sizing:border-box;overflow-wrap:break-word}
+.corner-article>h2{font:600 30px 'Playfair Display',serif;color:#174d59!important;margin:32px 0 12px}
+.corner-article>p{font-size:15px;line-height:1.9;color:#344c50!important}
+.corner-article>a{color:#a34d39!important;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.corner-article>a:focus-visible{outline:3px solid #b58b50;outline-offset:4px}
+@media(max-width:620px){.corner-article>h2{font-size:clamp(23px,6vw,30px)}}
