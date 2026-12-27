@@ -1,0 +1,24 @@
+name: List B pre-publication visual QA
+on:
+  push:
+    branches: [learning-hub-list-b-20261227]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm init -y && npm install --save-exact playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: python3 scripts/check-learning-hub-cards.py
+      - run: node list-b-qa/qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: list-b-prepublication-visual
+          path: list-b-qa/qa*.json
